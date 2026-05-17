@@ -1,0 +1,138 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="pl"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Test: Style Społeczne&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>:root { --prm: #1e3a8a; --sec: #0d9488; --bg: #f8fafc; --txt: #1e293b; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>* { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { background-color: var(--bg); color: var(--txt); padding: 15px; display: flex; justify-content: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.box { width: 100%; max-width: 450px; background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin: auto; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>h1 { font-size: 1.3rem; color: var(--prm); text-align: center; margin-bottom: 15px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.progress { background: #e2e8f0; height: 6px; border-radius: 3px; margin-bottom: 15px; overflow: hidden; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.bar { background: var(--sec); height: 100%; width: 0%; transition: width 0.3s; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.step-txt { font-size: 0.85rem; color: #64748b; text-align: right; margin-bottom: 15px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card { display: none; } .card.active { display: block; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.title { font-size: 0.95rem; font-weight: bold; margin-bottom: 10px; color: var(--prm); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.labels { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 8px; background: #f1f5f9; padding: 8px; border-radius: 6px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn { background: white; border: 2px solid #e2e8f0; border-radius: 6px; padding: 10px; font-weight: bold; cursor: pointer; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn.selected { background: var(--sec); color: white; border-color: var(--sec); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav { display: flex; gap: 10px; margin-top: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-btn { flex: 1; padding: 12px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.prev { background: #e2e8f0; color: var(--txt); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.next { background: var(--prm); color: white; } .next:disabled { background: #cbd5e1; cursor: not-allowed; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#results { text-align: center; display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.res-box { background: #f1f5f9; padding: 15px; border-radius: 8px; margin: 10px 0; font-size: 1.1rem; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.score { font-size: 1.8rem; color: var(--prm); font-weight: bold; display: block; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;div class="box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="quiz-flow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 id="main-title"&gt;Profil Stylów Społecznych&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="progress"&gt;&lt;div class="bar" id="progress"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="step-txt" id="counter"&gt;Pytanie 1 z 15&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="questions"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="nav"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="nav-btn prev" id="prev-btn" onclick="move(-1)" disabled&gt;Wstecz&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="nav-btn next" id="next-btn" onclick="move(1)" disabled&gt;Dalej&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="results"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1&gt;Twoje Wyniki&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="res-box"&gt;Skala A (Asertywność)&lt;span class="score" id="res-a"&gt;0&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="res-box"&gt;Skala S (Responsywność)&lt;span class="score" id="res-s"&gt;0&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="nav-btn next" style="margin-top:15px;" onclick="location.reload()"&gt;Zacznij od nowa&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const data = [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{al:"Milczący", ar:"Rozmowny", sl:"Otwarty", sr:"Zamknięty w sobie"},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{al:"Powolny w podejmowaniu decyzji", ar:"Szybki w podejmowaniu decyzji", sl:"Pobudliwy", sr:"Wyważony"},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{al:"Zgodny, dostosowujący się", ar:"Skłonny do przejmowania inicjatywy", sl:"Skoncentrowany na opiniach", sr:"Skoncentrowany na faktach"},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{al:"Udzielający wsparcia", ar:"Oceniający", sl:"Na luzie", sr:"Przestrzegający etykiety"},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{al:"Uległy", ar:"Dominujący", sl:"Ulegający emocjom", sr:"Kontrolujący się"},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{al:"Rozważny", ar:"Śmiały", sl:"Czytelny dla innych", sr:"Trudny do poznania"},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{al:"Zadający pytania", ar:"Wygłaszający opinie", sl:"Ciepły", sr:"Chłodny"},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{al:"Współpracujący", ar:"Rywalizujący", sl:"Żywo reagujący", sr:"Spokojny, opanowany"},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{al:"Unikający ryzyka", ar:"Skłonny do podejmowania ryzyka", sl:"Skoncentrowany na ludziach", sr:"Skoncentrowany na zadaniach"},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{al:"Powolny, pełen wahań", ar:"Szybki, zdecydowany", sl:"Kontaktowy", sr:"Mało kontaktowy"},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{al:"Ostrożny", ar:"Beztroski", sl:"Naturalny", sr:"Skryty"},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{al:"Pobłażliwy", ar:"Wymagający", sl:"Pełen humoru", sr:"Poważny"},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{al:"Nieśmiały", ar:"Przebojowy", sl:"Spontaniczny", sr:"Ostrożny"},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{al:"Łagodny", ar:"Zasadniczy", sl:"Beztroski", sr:"Odpowiedzialny, obowiązkowy"},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{al:"Powściągliwy", ar:"Swobodny", sl:"Zmienny", sr:"Konsekwentny w działaniu"}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let step = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const ansA = new Array(data.length).fill(null);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const ansS = new Array(data.length).fill(null);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mapA = {'A':4, 'B':3, 'C':2, 'D':1};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function init() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const div = document.getElementById('questions');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>data.forEach((q, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const c = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>c.className = `card ${i===0?'active':''}`; c.id = `c-${i}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>c.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="title"&gt;Wybierz cechę z Osi A:&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="labels"&gt;&lt;span&gt;${q.al}&lt;/span&gt;&lt;span&gt;${q.ar}&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="options"&gt;${['A','B','C','D'].map(l=&gt;`&lt;button class="btn btn-a" onclick="sel(${i},'A','${l}',this)"&gt;${l}&lt;/button&gt;`).join('')}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="title"&gt;Wybierz cechę z Osi S:&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="labels"&gt;&lt;span&gt;${q.sl}&lt;/span&gt;&lt;span&gt;${q.sr}&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="options"&gt;${[4,3,2,1].map(n=&gt;`&lt;button class="btn btn-s" onclick="sel(${i},'S',${n},this)"&gt;${n}&lt;/button&gt;`).join('')}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>div.appendChild(c);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>check();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function sel(i, axis, v, b) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const p = b.parentElement; p.querySelectorAll('.btn').forEach(x=&gt;x.classList.remove('selected'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>b.classList.add('selected');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(axis==='A') ansA[i]=v; else ansS[i]=v;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>check();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function check() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const n = document.getElementById('next-btn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>n.disabled = !(ansA[step]!==null &amp;&amp; ansS[step]!==null);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function move(d) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById(`c-${step}`).classList.remove('active');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>step += d;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(step &gt;= data.length) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('quiz-flow').style.display='none';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalA = ansA.reduce((s, v) =&gt; s + mapA[v], 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalS = ansS.reduce((s, v) =&gt; s + parseInt(v), 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('res-a').innerText = totalA;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('res-s').innerText = totalS;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('results').style.display='block';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById(`c-${step}`).classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('prev-btn').disabled = step===0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('next-btn').innerText = step===data.length-1?'Oblicz wyniki':'Dalej';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('counter').innerText = `Pytanie ${step+1} z ${data.length}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('progress').style.width = `${(step/data.length)*100}%`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>check();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.onload = init;</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
